@@ -1,0 +1,8 @@
+{% extends 'store/base.html' %}
+{% block title %}My Orders | EasyCart{% endblock %}
+{% block content %}
+<p class="eyebrow">YOUR PURCHASES</p><h1>My orders</h1>
+{% for order in orders %}
+<div class="order-card"><div class="order-head"><strong>Order #{{ order.id }}</strong><span>{{ order.created_at|date:"d M Y, h:i A" }}</span></div>{% for item in order.items.all %}<p>{{ item.product.name }} × {{ item.quantity }} — ₹{{ item.price }}</p>{% endfor %}<div class="total-row"><span>{{ order.status }}</span><strong>₹{{ order.total }}</strong></div></div>
+{% empty %}<p>You have not placed any orders yet.</p>{% endfor %}
+{% endblock %}

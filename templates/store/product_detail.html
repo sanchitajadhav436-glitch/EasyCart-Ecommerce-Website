@@ -1,0 +1,8 @@
+{% extends 'store/base.html' %}
+{% block title %}{{ product.name }} | EasyCart{% endblock %}
+{% block content %}
+<div class="detail-layout">
+    <div class="detail-art">{{ product.emoji }}</div>
+    <div class="detail-info"><p class="eyebrow">{{ product.category }}</p><h1>{{ product.name }}</h1><p>{{ product.description }}</p><h2 class="price">₹{{ product.price }}</h2><p>Available stock: {{ product.stock }}</p><a class="button" href="{% url 'add_to_cart' product.id %}">Add to cart</a><a class="back-link" href="{% url 'home' %}">← Back to products</a></div>
+</div>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends 'store/base.html' %}
+{% block title %}Home | EasyCart{% endblock %}
+{% block content %}
+<section class="hero">
+    <div><p class="eyebrow">WELCOME TO EASYCART</p><h1>Find something<br>you'll love.</h1><p>Simple shopping for your everyday needs.</p><a class="button" href="#products">Shop now</a></div>
+    <div class="hero-art">🛍️</div>
+</section>
+<div class="section-heading" id="products"><div><p class="eyebrow">OUR COLLECTION</p><h2>Popular products</h2></div><span>{{ products|length }} products</span></div>
+<div class="product-grid">
+{% for product in products %}
+    <article class="product-card">
+        <a class="product-art" href="{% url 'product_detail' product.id %}">{{ product.emoji }}</a>
+        <div class="product-info"><span class="category">{{ product.category }}</span><h3><a href="{% url 'product_detail' product.id %}">{{ product.name }}</a></h3><p class="price">₹{{ product.price }}</p><a class="button button-full" href="{% url 'add_to_cart' product.id %}">Add to cart</a></div>
+    </article>
+{% empty %}
+    <p>No products yet. Run <code>python manage.py seed_products</code> in the terminal.</p>
+{% endfor %}
+</div>
+{% endblock %}

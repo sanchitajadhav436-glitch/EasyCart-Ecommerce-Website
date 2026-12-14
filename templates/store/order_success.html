@@ -1,0 +1,5 @@
+{% extends 'store/base.html' %}
+{% block title %}Order placed | EasyCart{% endblock %}
+{% block content %}
+<div class="empty-state"><div>✅</div><h1>Order placed successfully!</h1><p>Your order number is <strong>#{{ order.id }}</strong>.</p><p>Total: <strong>₹{{ order.total }}</strong></p><a class="button" href="{% url 'my_orders' %}">View my orders</a></div>
+{% endblock %}

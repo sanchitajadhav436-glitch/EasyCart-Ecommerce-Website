@@ -1,0 +1,10 @@
+{% extends 'store/base.html' %}
+{% block title %}Checkout | EasyCart{% endblock %}
+{% block content %}
+<div class="form-card"><p class="eyebrow">ALMOST THERE</p><h1>Order summary</h1>
+{% for item in items %}<div class="summary-row"><span>{{ item.product.name }} × {{ item.quantity }}</span><strong>₹{{ item.line_total }}</strong></div>{% endfor %}
+<div class="total-row"><span>Total to pay</span><strong>₹{{ total }}</strong></div>
+<p class="small-note">Demo project: this places a sample order. No real payment is collected.</p>
+<form method="post">{% csrf_token %}<button class="button button-full" type="submit">Place order</button></form>
+</div>
+{% endblock %}
