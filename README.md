@@ -24,5 +24,9 @@ EasyCart is a Full Stack E-commerce Website developed using Django, HTML, CSS an
 5. Start the server using `python manage.py runserver`.
 6. Open http://127.0.0.1:8000/ in your browser.
 
-## Project Type
-Student Full Stack Development Project.
+## Project Information
+
+- Internship: CodeAlpha
+- Domain: Full Stack Development
+- Developer: Sanchita Jadhav
+
